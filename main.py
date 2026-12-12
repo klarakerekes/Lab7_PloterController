@@ -63,3 +63,8 @@ with open("circle.gcode", "r") as f:
 
             elboAngle = float(command[2][1:])
             servoMove(elboServo, elboAngle)
+        #disabled both the shoulder and elbow servos. No further signals are sent to them
+        #have to disable the servos seperately because they have different pins
+        if command[0] == "M18": 
+            shoulderServo.deinit() 
+            elboServo. deinit()"
